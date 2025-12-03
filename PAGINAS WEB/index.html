@@ -1,0 +1,111 @@
+<!-- File: index.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alejo's Show - Si Se Llama</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<!-- MODAL DE DETALLE -->
+<div id="modal" class="modal">
+  <div class="modal-contenido">
+    <span id="cerrar-modal" class="cerrar">&times;</span>
+    
+    <!-- CONTENIDO NORMAL -->
+    <div id="modal-info">
+      <h2 id="modal-nombre"></h2>
+      <p id="modal-desc"></p>
+      <p id="modal-precio" class="precio"></p>
+
+      <a id="modal-whatsapp" class="btn-whatsapp" target="_blank">Reservar por WhatsApp</a>
+      <button id="btn-correo" class="btn-correo">Reservar por correo</button>
+    </div>
+
+    <!-- FORMULARIO DE CORREO (OCULTO AL INICIO) -->
+    <div id="form-correo" style="display: none;">
+      <h2>Reserva por correo</h2>
+
+      <label>Nombre del encargado del evento</label>
+      <input id="f-nombre" type="text">
+
+      <label>Fecha del evento</label>
+      <input id="f-fecha" type="date">
+
+      <label>Lugar del evento</label>
+      <input id="f-lugar" type="text">
+
+      <label>Descripción del evento</label>
+      <textarea id="f-descripcion"></textarea>
+
+      <label>Hora sugerida</label>
+      <input id="f-hora" type="time">
+
+      <label>¿Desea recordatorios?</label>
+      <select id="f-recordatorios">
+        <option>No</option>
+        <option>Sí</option>
+      </select>
+
+      <button id="enviar-correo" class="btn-enviar">Enviar reserva</button>
+      <button id="cancelar-correo" class="btn-cancelar">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+
+
+<body>
+  <!-- PORTADA -->
+  <div id="pantalla-inicial">
+    <div class="contenedor-imagen">
+      <div class="overlay"></div>
+      <img src="PORTADA.png" alt="Alejo's Show" id="imagen-inicial">
+      <a href="#" id="zona-ovalo" title="Entrar al catálogo"></a>
+    </div>
+  </div>
+
+  <!-- CATÁLOGO -->
+  <div id="catalogo-contenido" style="display: none;">
+    <header>
+      <h1>🎤 Alejo’s Show – “Si Se Llama…”</h1>
+      <nav>
+        <a href="#catalogo">Servicios</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="catalogo">
+        <h2>📦 Nuestros Paquetes</h2>
+        <input type="text" id="search" placeholder="Buscar paquete..." />
+        <div class="grid" id="servicios"></div>
+      </section>
+
+      <section id="nosotros">
+        <h2>Quiénes Somos</h2>
+        <p>
+          En <strong>Alejo’s Show</strong> hacemos de tu celebración una experiencia inolvidable. 
+          Para tus reuniones o eventos te apoyamos en el alquiler de sonido con cabinas profesionales, animación del evento, show de karaoke,
+          paquetes musicales, dinámicas grupales y acompañamiento en vivo con instrumentos. 
+        </p>
+      </section>
+
+      <section id="contacto">
+        <h2>Contáctanos</h2>
+        <p>📞 <strong>Teléfono / WhatsApp:</strong> +57 312 361 7813 </strong> - </strong> +57 304 463 8594</p>
+        <p>📧 <strong>Email:</strong>alejosshow2@gmail.com</p>
+        <p>📍 <strong>Ubicación:</strong> Bogota, Colombia</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2025 Alejo’s Show – Todos los derechos reservados.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

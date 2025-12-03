@@ -1,0 +1,287 @@
+/* File: style.css */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background-color: #111;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* ---------- PORTADA ---------- */
+#pantalla-inicial {
+  width: 100vw;
+  height: 100vh;
+  background-color: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  animation: fadeIn 1.5s ease-in-out;
+}
+
+.contenedor-imagen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Imagen completa visible */
+#imagen-inicial {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+  margin: auto;
+  z-index: 1;
+  animation: zoomIn 3s ease-in-out;
+  transition: transform 0.3s ease-in-out;
+}
+
+/* Degradado sutil encima de la imagen */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.4));
+  z-index: 2;
+}
+
+/* Zona del óvalo clicable */
+#zona-ovalo {
+  position: absolute;
+  top: 35%;
+  left: 22%;
+  width: 56%;
+  height: 30%;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 3;
+  transition: all 0.4s ease;
+}
+
+#zona-ovalo:hover {
+  box-shadow: 0 0 50px 20px rgba(255, 0, 68, 0.5);
+  transform: scale(1.02);
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes zoomIn {
+  from { transform: scale(1.05); opacity: 0.8; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* ---------- CATÁLOGO ---------- */
+header {
+  background: #ff0044;
+  padding: 1rem;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 0.8rem;
+  font-weight: bold;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+section {
+  padding: 2rem;
+  text-align: center;
+}
+
+#search {
+  padding: 0.7rem;
+  margin: 1rem 0;
+  border-radius: 8px;
+  border: none;
+  width: 80%;
+  max-width: 400px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background: #222;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 1rem;
+}
+
+button {
+  background: #ff0044;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #ff3366;
+}
+
+footer {
+  background: #000;
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.9rem;
+  color: #ccc;
+}
+
+/* ---------- MODAL ---------- */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.modal-contenido {
+  background: #222;
+  padding: 2rem;
+  width: 90%;
+  max-width: 500px;
+  border-radius: 12px;
+  text-align: center;
+  color: white;
+  animation: popup 0.3s ease;
+}
+
+.cerrar {
+  font-size: 2rem;
+  cursor: pointer;
+  float: right;
+}
+
+.precio {
+  font-size: 1.2rem;
+  margin-top: 1rem;
+  color: #ffcc00;
+}
+
+@keyframes popup {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.btn-whatsapp {
+  display: inline-block;
+  background: #25D366;
+  color: white;
+  padding: 0.8rem 1.2rem;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  margin-top: 1rem;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+.btn-whatsapp:hover {
+  background: #1ebe5d;
+}
+
+/* Botón azul */
+.btn-correo {
+  display: inline-block;
+  background: #007bff;
+  color: white;
+  padding: 0.8rem 1.2rem;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  margin-top: 1rem;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+.btn-correo:hover {
+  background: #0063cc;
+}
+
+/* FORMULARIO DENTRO DEL MODAL */
+#form-correo label {
+  display: block;
+  margin-top: 1rem;
+  text-align: left;
+}
+
+#form-correo input,
+#form-correo textarea,
+#form-correo select {
+  width: 100%;
+  padding: 0.7rem;
+  margin-top: 0.3rem;
+  border-radius: 6px;
+  border: none;
+}
+
+.btn-enviar {
+  margin-top: 1.5rem;
+  background: #28a745;
+  color: white;
+  padding: 0.8rem 1.2rem;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+.btn-enviar:hover {
+  background: #218838;
+}
+
+.btn-cancelar {
+  margin-top: 1rem;
+  background: #777;
+  color: white;
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+.btn-cancelar:hover {
+  background: #555;
+}
+
